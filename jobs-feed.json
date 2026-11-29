@@ -186,6 +186,26 @@
       "verificationLevel": "detail_page_checked"
     },
     {
+      "id": "wazifaha-social-worker-pss",
+      "vacancyRef": null,
+      "title": "Social Worker (PSS) (Re-announced)",
+      "organization": "CTG Afghanistan",
+      "location": [
+        "nangarhar"
+      ],
+      "dutyStation": "Nangarhar",
+      "employmentType": "Full time",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د اصلي اعلان او د کار ورکوونکي پاڼه وګورئ.",
+      "expiryDate": "2026-12-12",
+      "applyUrl": "https://app.tayohr.io/jobs/detail/vac-54880-social-worker-pss-53599",
+      "applyEmail": "",
+      "sourceName": "Wazifaha (employer contact checked)",
+      "sourceUrl": "https://wazifaha.com/jobs/social-worker-pss",
+      "applicationMode": "online",
+      "verified": true,
+      "verificationLevel": "aggregator_detail_and_employer_contact_checked"
+    },
+    {
       "id": "acbar-142322",
       "vacancyRef": null,
       "title": "AI TEACHER",
