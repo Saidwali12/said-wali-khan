@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "policy": "Only active announcements are published after checking the source detail page, the exact target province, the closing date, and the application method. Applicants should confirm final requirements on the original source.",
   "jobs": [
     {
@@ -123,6 +123,26 @@
       "verificationLevel": "detail_page_checked"
     },
     {
+      "id": "acbar-147196",
+      "vacancyRef": "HR-484",
+      "title": "Wash and Construction Assistant",
+      "organization": "Afghanistan Rehabilitation and Educational Program (AREP)",
+      "location": [
+        "nangarhar"
+      ],
+      "dutyStation": "Nangarhar",
+      "employmentType": "د اصلي اعلان له مخې",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
+      "expiryDate": "2026-12-07",
+      "applyUrl": "",
+      "applyEmail": "n.darwish@arep.org.af",
+      "sourceName": "ACBAR",
+      "sourceUrl": "https://acbar.org/en/jobs/details/147196/wash-and-construction-assistant",
+      "applicationMode": "email",
+      "verified": true,
+      "verificationLevel": "detail_page_checked"
+    },
+    {
       "id": "wazifaha-social-worker-pss",
       "vacancyRef": null,
       "title": "Social Worker (PSS) (Re-announced)",
@@ -138,6 +158,26 @@
       "applyEmail": "",
       "sourceName": "Wazifaha (employer contact checked)",
       "sourceUrl": "https://wazifaha.com/jobs/social-worker-pss",
+      "applicationMode": "online",
+      "verified": true,
+      "verificationLevel": "aggregator_detail_and_employer_contact_checked"
+    },
+    {
+      "id": "wazifaha-vac-80916",
+      "vacancyRef": "VAC-80916",
+      "title": "Senior Programme Associate",
+      "organization": "CTG Afghanistan",
+      "location": [
+        "nangarhar"
+      ],
+      "dutyStation": "Nangarhar",
+      "employmentType": "Full time",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د اصلي اعلان او د کار ورکوونکي پاڼه وګورئ.",
+      "expiryDate": "2026-12-14",
+      "applyUrl": "https://app.tayohr.io/jobs/detail/vac-80916-senior-programme-associate-79602",
+      "applyEmail": "",
+      "sourceName": "Wazifaha (employer contact checked)",
+      "sourceUrl": "https://wazifaha.com/jobs/senior-programme-associate",
       "applicationMode": "online",
       "verified": true,
       "verificationLevel": "aggregator_detail_and_employer_contact_checked"
