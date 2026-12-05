@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "policy": "Only active announcements are published after checking the source detail page, the exact target province, the closing date, and the application method. Applicants should confirm final requirements on the original source.",
   "jobs": [
     {
@@ -141,6 +141,46 @@
       "applicationMode": "email",
       "verified": true,
       "verificationLevel": "detail_page_checked"
+    },
+    {
+      "id": "wazifaha-social-worker-pss",
+      "vacancyRef": null,
+      "title": "Social Worker (PSS) (Re-announced)",
+      "organization": "CTG Afghanistan",
+      "location": [
+        "nangarhar"
+      ],
+      "dutyStation": "Nangarhar",
+      "employmentType": "Full time",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د اصلي اعلان او د کار ورکوونکي پاڼه وګورئ.",
+      "expiryDate": "2026-12-12",
+      "applyUrl": "https://app.tayohr.io/jobs/detail/vac-54880-social-worker-pss-53599",
+      "applyEmail": "",
+      "sourceName": "Wazifaha (employer contact checked)",
+      "sourceUrl": "https://wazifaha.com/jobs/social-worker-pss",
+      "applicationMode": "online",
+      "verified": true,
+      "verificationLevel": "aggregator_detail_and_employer_contact_checked"
+    },
+    {
+      "id": "wazifaha-vac-80916",
+      "vacancyRef": "VAC-80916",
+      "title": "Senior Programme Associate",
+      "organization": "CTG Afghanistan",
+      "location": [
+        "nangarhar"
+      ],
+      "dutyStation": "Nangarhar",
+      "employmentType": "Full time",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د اصلي اعلان او د کار ورکوونکي پاڼه وګورئ.",
+      "expiryDate": "2026-12-14",
+      "applyUrl": "https://app.tayohr.io/jobs/detail/vac-80916-senior-programme-associate-79602",
+      "applyEmail": "",
+      "sourceName": "Wazifaha (employer contact checked)",
+      "sourceUrl": "https://wazifaha.com/jobs/senior-programme-associate",
+      "applicationMode": "online",
+      "verified": true,
+      "verificationLevel": "aggregator_detail_and_employer_contact_checked"
     },
     {
       "id": "wazifaha-human-resource-officer",
