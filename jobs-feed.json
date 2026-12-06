@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "policy": "Only active announcements are published after checking the source detail page, the exact target province, the closing date, and the application method. Applicants should confirm final requirements on the original source.",
   "jobs": [
     {
@@ -63,6 +63,26 @@
       "verificationLevel": "detail_page_checked"
     },
     {
+      "id": "wazifaha-social-worker-pss",
+      "vacancyRef": null,
+      "title": "Social Worker (PSS) (Re-announced)",
+      "organization": "CTG Afghanistan",
+      "location": [
+        "nangarhar"
+      ],
+      "dutyStation": "Nangarhar",
+      "employmentType": "Full time",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د اصلي اعلان او د کار ورکوونکي پاڼه وګورئ.",
+      "expiryDate": "2026-12-12",
+      "applyUrl": "https://app.tayohr.io/jobs/detail/vac-54880-social-worker-pss-53599",
+      "applyEmail": "",
+      "sourceName": "Wazifaha (employer contact checked)",
+      "sourceUrl": "https://wazifaha.com/jobs/social-worker-pss",
+      "applicationMode": "online",
+      "verified": true,
+      "verificationLevel": "aggregator_detail_and_employer_contact_checked"
+    },
+    {
       "id": "wazifaha-vac-80916",
       "vacancyRef": "VAC-80916",
       "title": "Senior Programme Associate",
@@ -81,6 +101,46 @@
       "applicationMode": "online",
       "verified": true,
       "verificationLevel": "aggregator_detail_and_employer_contact_checked"
+    },
+    {
+      "id": "acbar-147253",
+      "vacancyRef": "VA-136",
+      "title": "Community Mobilizer/Hygiene Promoter",
+      "organization": "ACDO",
+      "location": [
+        "nangarhar"
+      ],
+      "dutyStation": "Nangarhar",
+      "employmentType": "د اصلي اعلان له مخې",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
+      "expiryDate": "2026-12-19",
+      "applyUrl": "https://acdo.org/apply/community-mobilizerhygiene-promoter-221",
+      "applyEmail": "",
+      "sourceName": "ACBAR",
+      "sourceUrl": "https://acbar.org/en/jobs/details/147253/community-mobilizerhygiene-promoter",
+      "applicationMode": "online",
+      "verified": true,
+      "verificationLevel": "detail_page_checked"
+    },
+    {
+      "id": "acbar-147252",
+      "vacancyRef": "VA-135",
+      "title": "WASH Engineer (ROSTER)",
+      "organization": "ACDO",
+      "location": [
+        "nangarhar"
+      ],
+      "dutyStation": "Nangarhar",
+      "employmentType": "د اصلي اعلان له مخې",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
+      "expiryDate": "2026-12-19",
+      "applyUrl": "https://acdo.org/apply/wash-engineer-roster-220",
+      "applyEmail": "",
+      "sourceName": "ACBAR",
+      "sourceUrl": "https://acbar.org/en/jobs/details/147252/wash-engineer-roster",
+      "applicationMode": "online",
+      "verified": true,
+      "verificationLevel": "detail_page_checked"
     },
     {
       "id": "wazifaha-human-resource-officer",
