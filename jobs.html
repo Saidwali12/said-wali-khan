@@ -407,6 +407,14 @@ async function checkApplicantService(){
  const btn=document.getElementById("registrationOpenBtn");
  const note=document.getElementById("registrationServiceNote");
  if(!btn||!note)return;
+ // په موبایل کې د health کتنې ناکامي د ثبت‌نام تڼۍ نه بندوي؛
+ // د ثبت‌نام اصلي غوښتنه لا هم هماغه خوندي سرور ته لېږل کېږي.
+ if(window.matchMedia("(max-width: 600px)").matches){
+  btn.disabled=false;
+  btn.textContent="📝 د کار غوښتونکو ثبت‌نام";
+  note.textContent="ثبت‌نام فورمه پرانیستلای شئ؛ د معلوماتو لېږل به د سرور له لارې تایید شي.";
+  return;
+ }
  btn.disabled=true;
  btn.textContent="📝 د ثبت‌نام سیستم چک کېږي...";
  note.textContent="مهرباني وکړئ لږ شېبه انتظار وکړئ.";
