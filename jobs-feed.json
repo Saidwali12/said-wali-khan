@@ -86,24 +86,44 @@
       "verificationLevel": "detail_page_checked"
     },
     {
-      "id": "acbar-147253",
-      "vacancyRef": "VA-136",
-      "title": "Community Mobilizer/Hygiene Promoter",
-      "organization": "ACDO",
+      "id": "acbar-147362",
+      "vacancyRef": "DLH-2027",
+      "title": "Driver Light Vehicles",
+      "organization": "The International Committee of the Red Cross (ICRC)",
       "location": [
         "nangarhar"
       ],
       "dutyStation": "Nangarhar",
       "employmentType": "د اصلي اعلان له مخې",
       "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
+      "expiryDate": "2026-12-17",
+      "applyUrl": "",
+      "applyEmail": "afc_recruitment_services@icrc.org",
+      "sourceName": "ACBAR",
+      "sourceUrl": "https://acbar.org/en/jobs/details/147362/driver-light-vehicles",
+      "applicationMode": "email",
+      "verified": true,
+      "verificationLevel": "detail_page_checked"
+    },
+    {
+      "id": "wazifaha-community-mobilizer-hygiene-promoter",
+      "vacancyRef": null,
+      "title": "Community Mobilizer/Hygiene Promoter",
+      "organization": "ACDO",
+      "location": [
+        "nangarhar"
+      ],
+      "dutyStation": "Nangarhar",
+      "employmentType": "Full time",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د اصلي اعلان او د کار ورکوونکي پاڼه وګورئ.",
       "expiryDate": "2026-12-19",
       "applyUrl": "https://acdo.org/apply/community-mobilizerhygiene-promoter-221",
       "applyEmail": "",
-      "sourceName": "ACBAR",
-      "sourceUrl": "https://acbar.org/en/jobs/details/147253/community-mobilizerhygiene-promoter",
+      "sourceName": "Wazifaha (employer contact checked)",
+      "sourceUrl": "https://wazifaha.com/jobs/community-mobilizer-hygiene-promoter",
       "applicationMode": "online",
       "verified": true,
-      "verificationLevel": "detail_page_checked"
+      "verificationLevel": "aggregator_detail_and_employer_contact_checked"
     },
     {
       "id": "acbar-147252",
