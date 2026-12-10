@@ -49129,9 +49129,9 @@ async function loginUser() {
 /* START */
 
 async function startApplication() {
-  if (startApplicationPromise) return startApplicationPromise;
+  if (part38StartApplicationPromise) return part38StartApplicationPromise;
 
-  startApplicationPromise = (async function () {
+  part38StartApplicationPromise = (async function () {
     // Login پاڼه تر هغه مه پټوه چې Session په بریالیتوب تایید شوی نه وي.
     const meResult = await loadCurrentUser();
 
@@ -49181,9 +49181,9 @@ async function startApplication() {
   })();
 
   try {
-    return await startApplicationPromise;
+    return await part38StartApplicationPromise;
   } finally {
-    startApplicationPromise = null;
+    part38StartApplicationPromise = null;
   }
 }
 
