@@ -49128,6 +49128,9 @@ async function loginUser() {
 
 /* START */
 
+// Part 38 has its own guard; keep it separate from the Part 2 startup promise.
+let part38StartApplicationPromise = null;
+
 async function startApplication() {
   if (part38StartApplicationPromise) return part38StartApplicationPromise;
 
