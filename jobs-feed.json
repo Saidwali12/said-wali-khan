@@ -3,26 +3,6 @@
   "policy": "Only active announcements are published after checking the source detail page, the exact target province, the closing date, and the application method. Applicants should confirm final requirements on the original source.",
   "jobs": [
     {
-      "id": "acbar-147339",
-      "vacancyRef": "NURSE-026",
-      "title": "Female Nurse (7 Positions)",
-      "organization": "Welfare Organization for Rehabilitation, Livelihood & Development (WORLD)",
-      "location": [
-        "nangarhar"
-      ],
-      "dutyStation": "Nangarhar",
-      "employmentType": "د اصلي اعلان له مخې",
-      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
-      "expiryDate": "2026-12-13",
-      "applyUrl": "",
-      "applyEmail": "recruitment@world.org.af",
-      "sourceName": "ACBAR",
-      "sourceUrl": "https://acbar.org/en/jobs/details/147339/female-nurse-7-positions",
-      "applicationMode": "email",
-      "verified": true,
-      "verificationLevel": "detail_page_checked"
-    },
-    {
       "id": "acbar-147334",
       "vacancyRef": null,
       "title": "Admin and Logistics Officer – (PCIO)",
@@ -64,24 +44,25 @@
       "verificationLevel": "detail_page_checked"
     },
     {
-      "id": "wazifaha-community-mobilizer-hygiene-promoter",
+      "id": "acbar-147409",
       "vacancyRef": null,
-      "title": "Community Mobilizer/Hygiene Promoter",
-      "organization": "ACDO",
+      "title": "Project Officer – MERL (PCIO)",
+      "organization": "Aga Khan Foundation",
       "location": [
-        "nangarhar"
+        "kunar",
+        "nuristan"
       ],
-      "dutyStation": "Nangarhar",
-      "employmentType": "Full time",
-      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د اصلي اعلان او د کار ورکوونکي پاڼه وګورئ.",
+      "dutyStation": "Kunar, Nuristan",
+      "employmentType": "د اصلي اعلان له مخې",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
       "expiryDate": "2026-12-19",
-      "applyUrl": "https://acdo.org/apply/community-mobilizerhygiene-promoter-221",
-      "applyEmail": "",
-      "sourceName": "Wazifaha (employer contact checked)",
-      "sourceUrl": "https://wazifaha.com/jobs/community-mobilizer-hygiene-promoter",
-      "applicationMode": "online",
+      "applyUrl": "",
+      "applyEmail": "jobs.afghanistan@akdn.org",
+      "sourceName": "ACBAR",
+      "sourceUrl": "https://acbar.org/en/jobs/details/147409/project-officer-merl-pcio",
+      "applicationMode": "email",
       "verified": true,
-      "verificationLevel": "aggregator_detail_and_employer_contact_checked"
+      "verificationLevel": "detail_page_checked"
     },
     {
       "id": "acbar-147252",
