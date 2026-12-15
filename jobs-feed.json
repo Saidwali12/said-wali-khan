@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "policy": "Only active announcements are published after checking the source detail page, the exact target province, the closing date, and the application method. Applicants should confirm final requirements on the original source.",
   "jobs": [
     {
@@ -125,26 +125,6 @@
       "verificationLevel": "detail_page_checked"
     },
     {
-      "id": "wazifaha-midwife-supervisor",
-      "vacancyRef": null,
-      "title": "Midwife Supervisor (Re-announced)",
-      "organization": "Terre des hommes (Tdh) Foundation",
-      "location": [
-        "nangarhar"
-      ],
-      "dutyStation": "Nangarhar",
-      "employmentType": "Full time",
-      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د اصلي اعلان او د کار ورکوونکي پاڼه وګورئ.",
-      "expiryDate": "2026-12-31",
-      "applyUrl": "https://jobs.tdh.org/en-GB/jobs/internal/af4b6247-8ff1-4d20-a5f5-ed58c7c233aa",
-      "applyEmail": "",
-      "sourceName": "Wazifaha (employer contact checked)",
-      "sourceUrl": "https://wazifaha.com/jobs/midwife-supervisor",
-      "applicationMode": "online",
-      "verified": true,
-      "verificationLevel": "aggregator_detail_and_employer_contact_checked"
-    },
-    {
       "id": "acbar-146220",
       "vacancyRef": "SO-2171",
       "title": "Sales Officer – ISP Solutions",
@@ -190,7 +170,7 @@
     "sources": {
       "ACBAR": "active_detail_verified",
       "WazifaGroup": "discovery_only_not_yet_automated",
-      "Wazifaha": "active_employer_contact_checked",
+      "Wazifaha": "no_matching_verified_jobs",
       "Jobs.af": "discovery_only_not_yet_automated",
       "OfficialGovernment": "discovery_only_not_yet_automated",
       "UNandINGO": "discovery_only_not_yet_automated"
