@@ -3,26 +3,6 @@
   "policy": "Only active announcements are published after checking the source detail page, the exact target province, the closing date, and the application method. Applicants should confirm final requirements on the original source.",
   "jobs": [
     {
-      "id": "acbar-147362",
-      "vacancyRef": "DLH-2027",
-      "title": "Driver Light Vehicles",
-      "organization": "The International Committee of the Red Cross (ICRC)",
-      "location": [
-        "nangarhar"
-      ],
-      "dutyStation": "Nangarhar",
-      "employmentType": "د اصلي اعلان له مخې",
-      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
-      "expiryDate": "2026-12-17",
-      "applyUrl": "",
-      "applyEmail": "afc_recruitment_services@icrc.org",
-      "sourceName": "ACBAR",
-      "sourceUrl": "https://acbar.org/en/jobs/details/147362/driver-light-vehicles",
-      "applicationMode": "email",
-      "verified": true,
-      "verificationLevel": "detail_page_checked"
-    },
-    {
       "id": "acbar-147409",
       "vacancyRef": null,
       "title": "Project Officer – MERL (PCIO)",
