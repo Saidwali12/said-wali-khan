@@ -3,47 +3,6 @@
   "policy": "Only active announcements are published after checking the source detail page, the exact target province, the closing date, and the application method. Applicants should confirm final requirements on the original source.",
   "jobs": [
     {
-      "id": "acbar-147409",
-      "vacancyRef": null,
-      "title": "Project Officer – MERL (PCIO)",
-      "organization": "Aga Khan Foundation",
-      "location": [
-        "kunar",
-        "nuristan"
-      ],
-      "dutyStation": "Kunar, Nuristan",
-      "employmentType": "د اصلي اعلان له مخې",
-      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
-      "expiryDate": "2026-12-19",
-      "applyUrl": "",
-      "applyEmail": "jobs.afghanistan@akdn.org",
-      "sourceName": "ACBAR",
-      "sourceUrl": "https://acbar.org/en/jobs/details/147409/project-officer-merl-pcio",
-      "applicationMode": "email",
-      "verified": true,
-      "verificationLevel": "detail_page_checked"
-    },
-    {
-      "id": "acbar-147252",
-      "vacancyRef": "VA-135",
-      "title": "WASH Engineer (ROSTER)",
-      "organization": "ACDO",
-      "location": [
-        "nangarhar"
-      ],
-      "dutyStation": "Nangarhar",
-      "employmentType": "د اصلي اعلان له مخې",
-      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
-      "expiryDate": "2026-12-19",
-      "applyUrl": "https://acdo.org/apply/wash-engineer-roster-220",
-      "applyEmail": "",
-      "sourceName": "ACBAR",
-      "sourceUrl": "https://acbar.org/en/jobs/details/147252/wash-engineer-roster",
-      "applicationMode": "online",
-      "verified": true,
-      "verificationLevel": "detail_page_checked"
-    },
-    {
       "id": "acbar-147298",
       "vacancyRef": null,
       "title": "Ophthalmologist",
