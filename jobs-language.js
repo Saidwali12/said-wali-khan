@@ -120,7 +120,10 @@
     document.querySelectorAll("option").forEach(el => {
       if (el.dataset.jobsOriginal === undefined) el.dataset.jobsOriginal = el.textContent;
       const original = el.dataset.jobsOriginal.trim();
-      if (T[original]) el.textContent = T[original][lang] || original;
+      if (T[original]) {
+        const translated = T[original][lang] || original;
+        if (el.textContent !== translated) el.textContent = translated;
+      }
     });
     document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(el => {
       if (el.dataset.jobsPlaceholder === undefined) el.dataset.jobsPlaceholder = el.placeholder;
