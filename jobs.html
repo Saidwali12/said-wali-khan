@@ -409,7 +409,7 @@ async function checkApplicantService(){
  if(!btn||!note)return;
  // په موبایل کې د health کتنې ناکامي د ثبت‌نام تڼۍ نه بندوي؛
  // د ثبت‌نام اصلي غوښتنه لا هم هماغه خوندي سرور ته لېږل کېږي.
- if(window.matchMedia("(max-width: 600px)").matches){
+ if(window.matchMedia("(max-width: 768px), (pointer: coarse)").matches){
   btn.disabled=false;
   btn.textContent="📝 د کار غوښتونکو ثبت‌نام";
   note.textContent="ثبت‌نام فورمه پرانیستلای شئ؛ د معلوماتو لېږل به د سرور له لارې تایید شي.";
@@ -548,11 +548,8 @@ function showRegStatus(message,ok){
 <button type="button" onclick="changeLanguage('ur',this)" style="padding:5px 8px;border:0;border-radius:6px">اردو</button>
 <button type="button" onclick="changeLanguage('ar',this)" style="padding:5px 8px;border:0;border-radius:6px">العربية</button>
 </div>
-<script src="language.js?v=20261112-2"></script>
-<script src="jobs-language.js?v=20261112-2"></script>
+<script src="jobs-language.js?v=20261220-1"></script>
 <script src="saidwali-gpt-global.js"></script>
-
-<script src="/said-wali-khan/language-system.js"></script>
 <script>
 (function(){
   const ticker=document.getElementById("jobsNewsTicker");
