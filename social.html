@@ -23935,7 +23935,7 @@ function renderEnhancedCreatePostBox() {
    LOAD FEED WITH CREATE BOX
    ===================================================== */
 
-async async function loadHomeFeedWithComposer() {
+async function loadHomeFeedWithComposer() {
 
   const main =
     $("mainContent");
@@ -49395,7 +49395,7 @@ document.addEventListener(
       previewUrl="";
       if(!selectedFile){preview.textContent="ستاسې د عکس یا ویډیو مخکتنه به دلته ښکاره شي";return;}
       if(selectedFile.size>25*1024*1024){selectedFile=null;fileInput.value="";preview.textContent="";alert("د فایل اندازه باید تر ۲۵ MB کمه وي.");return;}
-      if(!/^image\\//.test(selectedFile.type)&&!/^video\\//.test(selectedFile.type)){selectedFile=null;fileInput.value="";alert("یوازې عکس یا ویډیو انتخاب کړئ.");return;}
+      if(!/^image\//.test(selectedFile.type)&&!/^video\//.test(selectedFile.type)){selectedFile=null;fileInput.value="";alert("یوازې عکس یا ویډیو انتخاب کړئ.");return;}
       previewUrl=URL.createObjectURL(selectedFile);
       preview.innerHTML="";
       const node=document.createElement(selectedFile.type.startsWith("video/")?"video":"img");
