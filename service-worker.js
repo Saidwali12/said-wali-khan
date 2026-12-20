@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saidwali-main-app-v3';
+const CACHE_NAME = 'saidwali-main-app-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -34,10 +34,14 @@ self.addEventListener('fetch', (event) => {
   // لومړی تازه نسخه واخله؛ که انټرنېټ نه وي، خوندي شوې نسخه وښیه.
   event.respondWith(
     fetch(request, { cache: 'no-store' })
-      .then((response) => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      .then(async (response) => {
+        if (response && response.ok && response.status === 200) {
+          try {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(request, response.clone());
+          } catch (cacheError) {
+            // د Cache ناکامي دې د پاڼې اصلي ځواب او نور فعالیتونه نه خرابوي.
+          }
         }
         return response;
       })
