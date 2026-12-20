@@ -1,4 +1,4 @@
-const CACHE_NAME = "sbook-pwa-v7";
+const CACHE_NAME = "sbook-pwa-v8";
 const APP_FILES = [
   "./social.html",
   "./sbook-manifest.webmanifest",
