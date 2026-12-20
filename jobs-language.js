@@ -134,7 +134,7 @@
       ["title","aria-label"].forEach(attr => {
         const original = el.getAttribute(attr);
         if (!original) return;
-        const key = "jobs" + attr;
+        const key = attr === "aria-label" ? "jobsAriaLabel" : "jobsTitle";
         if (el.dataset[key] === undefined) el.dataset[key] = original;
         const source = el.dataset[key];
         if (T[source]) el.setAttribute(attr, T[source][lang] || source);
