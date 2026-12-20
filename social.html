@@ -49439,15 +49439,19 @@ document.addEventListener(
       box.remove();
       box=null;
     }
+    let created=false;
     if(!box){
       box=el("section",{id:"swStories",class:"card","aria-label":"سټوري"},'<div class="row space-between"><div><h3 class="card-title" style="margin:0">📖 سټوري</h3><div class="muted">د ملګرو لنډې شېبې</div></div><span class="muted">Stories</span></div><div class="sw-story-row" id="swStoryRow"></div>');
+      created=true;
     }
     const composer=target.querySelector("#createPostContainer");
     const feedContainer=target.querySelector("#feedContainer");
     if(composer && box.nextElementSibling!==composer) target.insertBefore(box,composer);
     else if(!composer && feedContainer && box.nextElementSibling!==feedContainer) target.insertBefore(box,feedContainer);
     else if(!composer && !feedContainer && box.parentElement!==target) target.insertBefore(box,target.firstChild);
-    renderStories();
+    // Render only when the Stories container is first created. Re-rendering it
+    // on every app mutation retriggers the observer and causes an endless loop.
+    if(created) renderStories();
   }
   function renderStories(){
     const row=document.getElementById("swStoryRow"); if(!row)return;
@@ -49545,8 +49549,15 @@ document.addEventListener(
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
   // Debounce DOM updates: do not rerun the full initializer for every tiny change.
   let initTimer=0;
-  const observer=new MutationObserver(()=>{
-    if(initTimer) return;
+  const observer=new MutationObserver((mutations)=>{
+    // Ignore changes made inside Stories/News themselves; they are UI updates,
+    // not a reason to initialize the whole page again.
+    const relevant=mutations.some((mutation)=>{
+      const target=mutation.target;
+      const element=target && target.nodeType===1 ? target : target && target.parentElement;
+      return !(element && element.closest && element.closest("#swStories, #swNewsCard"));
+    });
+    if(!relevant || initTimer) return;
     initTimer=window.setTimeout(()=>{
       initTimer=0;
       if(document.visibilityState==="visible") init();
