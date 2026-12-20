@@ -52027,7 +52027,8 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
       box.textContent = "🔴 انټرنېټ نشته؛ Worker نه شي ازمویل کېدای.";
       box.style.color = "#b91c1c";
     });
-    restoreSession();
+    // Session restoration is handled by the original startApplication() bootstrap.
+    // Avoid a second simultaneous /me request that can race with the main app startup.
   }
 
   if (document.readyState === "loading") {
