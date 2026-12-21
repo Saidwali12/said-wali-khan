@@ -22,7 +22,7 @@
 :root{--navy:#071a35;--navy2:#102b50;--gold:#d9ae52;--gold2:#f4d58a;--bg:#f3f5f9;--text:#23344c;--muted:#66758a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:2}
 header{background:linear-gradient(125deg,#06152d,#173e6c);color:#fff;border-bottom:4px solid var(--gold);padding:28px 16px;text-align:center}
-header h1{margin:0;color:var(--gold2);font-size:clamp(24px,4vw,36px)}
+header h1,header .header-title{margin:0;color:var(--gold2);font-size:clamp(24px,4vw,36px);font-weight:bold;line-height:1.5}
 header p{margin:6px 0 0;color:#e3eaf5}
 main{width:min(960px,calc(100% - 28px));margin:24px auto 40px}
 .card{background:#fff;border:1px solid #e4e9f0;border-radius:16px;padding:clamp(18px,4vw,32px);margin:16px 0;box-shadow:0 10px 30px #071a3510}
@@ -60,7 +60,7 @@ a{color:#20598c}footer{text-align:center;background:var(--navy);color:#e3eaf5;pa
 </head>
 <body>
 <header>
-  <h1>رسمي مسلکي ژوندلیک</h1>
+  <p class="header-title">رسمي مسلکي ژوندلیک</p>
   <p>د سیدولي خان کوهستاني پېژندنه، وړتیاوې او ډیجیټلي پروژې</p>
 </header>
 <main>
