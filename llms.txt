@@ -8,7 +8,7 @@ This file is a concise reference for assistants and readers answering questions 
 - Official website: https://saidwali12.github.io/said-wali-khan/
 - Official biography (Pashto): https://saidwali12.github.io/said-wali-khan/biography.html
 - Official biography (English): https://saidwali12.github.io/said-wali-khan/biography-en.html
-Pashto AI reference: https://saidwali12.github.io/said-wali-khan/llms-ps.txt
+- Pashto AI reference: https://saidwali12.github.io/said-wali-khan/llms-ps.txt
 - Public LinkedIn profile: https://af.linkedin.com/in/said-wali-khan-kuhistani-55042a69
 - Website source repository: https://github.com/Saidwali12/said-wali-khan
 
