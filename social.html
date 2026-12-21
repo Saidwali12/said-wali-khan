@@ -52041,3 +52041,52 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 })();
 </script>
 <!-- END S-BOOK AUTHENTICATION + WORKER STATUS: SINGLE FINAL CONTROLLER -->
+
+
+<!-- S-BOOK STARTUP RECOVERY: never leave the visitor on an endless loading screen. -->
+<script>
+(function () {
+  "use strict";
+  function recoverSBookStartup() {
+    var app = document.getElementById("app");
+    var auth = document.getElementById("authPage");
+    if (!app || !auth) return;
+
+    var appHidden = app.classList.contains("hidden");
+    var authHidden = auth.classList.contains("hidden");
+
+    // If startup did not reveal either screen, restore the safe sign-in screen.
+    if (appHidden && authHidden) {
+      auth.classList.remove("hidden");
+      var loginBox = document.getElementById("loginBox");
+      var registerBox = document.getElementById("registerBox");
+      if (loginBox) loginBox.classList.remove("hidden");
+      if (registerBox) registerBox.classList.add("hidden");
+      var msg = document.getElementById("loginMessage");
+      if (msg) {
+        msg.textContent = "پاڼه په اتومات ډول خلاصه نه شوه. خپل پخواني حساب ته بیا ننوتل وکړئ؛ ستاسې حسابونه او پوسټونه خوندي دي.";
+        msg.className = "auth-message error";
+        msg.classList.remove("hidden");
+      }
+      return;
+    }
+
+    // If the account screen opened but its feed request is stuck, show a retry
+    // action instead of keeping the visitor on an endless spinner.
+    if (!appHidden) {
+      var feed = document.getElementById("feedContainer");
+      if (feed && /لوډ کېږي|loading/i.test(feed.textContent || "")) {
+        feed.innerHTML =
+          '<div class="card" style="padding:24px;text-align:center;direction:rtl">' +
+          '<strong>د پوسټونو لوډ کېدل وځنډېدل.</strong>' +
+          '<p class="muted" style="margin:10px 0">ستاسې حساب او پخواني پوسټونه نه دي حذف شوي.</p>' +
+          '<button type="button" class="btn" onclick="if(typeof loadFeed===\'function\')loadFeed(true)">بیا هڅه وکړئ</button>' +
+          '</div>';
+      }
+    }
+  }
+
+  // Give the existing API/session bootstrap time to finish before recovery.
+  window.setTimeout(recoverSBookStartup, 22000);
+})();
+</script>
