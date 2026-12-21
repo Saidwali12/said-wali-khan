@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# OpenAI search discovery (separate from model-training crawler)
+User-agent: OAI-SearchBot
+Allow: /
+
+# GPTBot is separate from search discovery; this site does not grant training-crawler access here.
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://saidwali12.github.io/said-wali-khan/sitemap.xml
