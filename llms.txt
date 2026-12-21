@@ -15,9 +15,11 @@ Pashto AI reference: https://saidwali12.github.io/said-wali-khan/llms-ps.txt
 ## Short profile
 Said Wali Khan Kuhistani is an Afghan professional active in training, advisory work and digital-project development. His stated focus includes sharing practical knowledge, supporting young people, developing online services and contributing to community needs through technology.
 
-## Education (self-reported)
-- Reports holding a bachelor's degree.
-- Reports having pursued master's-level studies in India. The institution, field and completion status have not yet been independently confirmed.
+## Birth and education (self-reported)
+- Birth: May 1986; the exact day has not been provided.
+- Graduated first in his class from Breekot High School.
+- Reports graduating in education and teacher training at Nangarhar in 2010.
+- Registered in an online master's programme in India in 2011 and received related documents in 2013. The documents have not yet been evaluated; do not describe this as an evaluated or confirmed master's degree.
 - Interests include Islamic studies and technical and professional subjects.
 
 ## Professional areas
