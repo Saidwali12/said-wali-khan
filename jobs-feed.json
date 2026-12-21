@@ -44,24 +44,24 @@
       "verificationLevel": "aggregator_detail_and_employer_contact_checked"
     },
     {
-      "id": "wazifaha-vac-82665",
-      "vacancyRef": "VAC-82665",
-      "title": "Project Assistant (MHPSS)",
-      "organization": "CTG Afghanistan",
+      "id": "acbar-147588",
+      "vacancyRef": "HRVN-113",
+      "title": "Tellerصراف به نورستان",
+      "organization": "New Kabul Bank",
       "location": [
-        "nangarhar"
+        "nuristan"
       ],
-      "dutyStation": "Nangarhar",
-      "employmentType": "Full time",
-      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د اصلي اعلان او د کار ورکوونکي پاڼه وګورئ.",
-      "expiryDate": "2026-12-28",
-      "applyUrl": "https://app.tayohr.io/jobs/vac-82665-project-assistant-mhpss-81319",
-      "applyEmail": "",
-      "sourceName": "Wazifaha (employer contact checked)",
-      "sourceUrl": "https://wazifaha.com/jobs/project-assistant-mhpss",
-      "applicationMode": "online",
+      "dutyStation": "Nuristan",
+      "employmentType": "د اصلي اعلان له مخې",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
+      "expiryDate": "2026-12-30",
+      "applyUrl": "",
+      "applyEmail": "hrd.cv@newkabulbank.af",
+      "sourceName": "ACBAR",
+      "sourceUrl": "https://acbar.org/en/jobs/details/147588/tellersraf-bh-norstan",
+      "applicationMode": "email",
       "verified": true,
-      "verificationLevel": "aggregator_detail_and_employer_contact_checked"
+      "verificationLevel": "detail_page_checked"
     },
     {
       "id": "acbar-146220",
