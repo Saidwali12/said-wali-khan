@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saidwali12.github.io/said-wali-khan/sitemap.xml
