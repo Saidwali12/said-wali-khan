@@ -23,27 +23,6 @@
       "verificationLevel": "detail_page_checked"
     },
     {
-      "id": "wazifaha-data-collector-community-mobilizer",
-      "vacancyRef": null,
-      "title": "Data Collector/ Community Mobilizer",
-      "organization": "War Child UK",
-      "location": [
-        "kunar",
-        "nangarhar"
-      ],
-      "dutyStation": "Kunar, Nangarhar",
-      "employmentType": "Full time",
-      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د اصلي اعلان او د کار ورکوونکي پاڼه وګورئ.",
-      "expiryDate": "2026-12-25",
-      "applyUrl": "https://ee.kobotoolbox.org/x/3QUAKLuq",
-      "applyEmail": "",
-      "sourceName": "Wazifaha (employer contact checked)",
-      "sourceUrl": "https://wazifaha.com/jobs/data-collector-community-mobilizer",
-      "applicationMode": "online",
-      "verified": true,
-      "verificationLevel": "aggregator_detail_and_employer_contact_checked"
-    },
-    {
       "id": "acbar-147588",
       "vacancyRef": "HRVN-113",
       "title": "Tellerصراف به نورستان",
@@ -189,7 +168,7 @@
     "sources": {
       "ACBAR": "active_detail_verified",
       "WazifaGroup": "discovery_only_not_yet_automated",
-      "Wazifaha": "active_employer_contact_checked",
+      "Wazifaha": "no_matching_verified_jobs",
       "Jobs.af": "discovery_only_not_yet_automated",
       "OfficialGovernment": "discovery_only_not_yet_automated",
       "UNandINGO": "discovery_only_not_yet_automated"
