@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-24",
   "policy": "Only active announcements are published after checking the source detail page, the exact target province, the closing date, and the application method. Applicants should confirm final requirements on the original source.",
   "jobs": [
     {
@@ -18,6 +18,26 @@
       "applyEmail": "hr.actd1@gmail.com",
       "sourceName": "ACBAR",
       "sourceUrl": "https://acbar.org/en/jobs/details/147434/internal-medicine-specialist-re-announced",
+      "applicationMode": "email",
+      "verified": true,
+      "verificationLevel": "detail_page_checked"
+    },
+    {
+      "id": "acbar-147651",
+      "vacancyRef": null,
+      "title": "Safeguarding Officer",
+      "organization": "Organization for Community Coordination and Development (OCCD)",
+      "location": [
+        "kunar"
+      ],
+      "dutyStation": "Kunar",
+      "employmentType": "د اصلي اعلان له مخې",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
+      "expiryDate": "2026-12-29",
+      "applyUrl": "",
+      "applyEmail": "recruitment-af@occd.org.af",
+      "sourceName": "ACBAR",
+      "sourceUrl": "https://acbar.org/en/jobs/details/147651/safeguarding-officer",
       "applicationMode": "email",
       "verified": true,
       "verificationLevel": "detail_page_checked"
