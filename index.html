@@ -1382,6 +1382,35 @@ WhatsApp 0799668428
 </div>
 </section>
 
+<!-- د ویب‌سایټ د خدمت او مسؤلیت خبرتیا -->
+<style>
+.service-disclaimer{margin:18px auto 8px;padding:14px 16px;border:1px solid #efb0b0;border-top:3px solid #c62828;border-radius:10px;background:#fff8f8;color:#8f1717;text-align:center;font-size:13px;line-height:2;direction:rtl}
+.service-disclaimer-title{font-weight:bold;color:#b71c1c;margin-bottom:5px}
+.disclaimer-rotator{position:relative;min-height:112px;display:grid;place-items:center;overflow:hidden}
+.disclaimer-language{grid-area:1/1;width:100%;opacity:0;animation:disclaimerCycle 60s infinite;padding:2px 4px}
+.disclaimer-language:nth-child(1){animation-delay:0s}
+.disclaimer-language:nth-child(2){animation-delay:20s;direction:rtl}
+.disclaimer-language:nth-child(3){animation-delay:40s;direction:ltr}
+@keyframes disclaimerCycle{
+  0%,2%{opacity:0}
+  4%,29%{opacity:1}
+  33%,100%{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .disclaimer-language{animation:none;display:none}
+ .disclaimer-language:first-child{display:block;opacity:1}
+ .disclaimer-rotator{min-height:0}
+}
+</style>
+<section class="service-disclaimer" aria-label="د ویب‌سایټ د خدمت او مسؤلیت خبرتیا">
+ <div class="service-disclaimer-title">⚠️ مهمه خبرتیا | اطلاعیه مهم | Important Notice</div>
+ <div class="disclaimer-rotator" aria-live="off">
+  <p class="disclaimer-language" lang="ps">دا ویب‌سایټ د عامه ګټې او خدمت لپاره جوړ شوی دی. د دندې، نوم‌لیکنې، غوښتنلیک، اسنادو، اړیکو یا نورو خدمتونو په اړه هر اقدام د کاروونکي په خپله خوښه او مسؤلیت ترسره کېږي. د دریمو اشخاصو، ادارو یا بهرنیو وېب‌پاڼو له خوا رامنځته کېدونکي مالي زیانونه، ژمنې، پرېکړې یا حقوقي ستونزې د هماغو اړوندو اشخاصو او ادارو مسؤلیت دی. د وېب‌سایټ جوړوونکی د بل چا د کړنو، معلوماتو یا معاملاتو ضمانت نه کوي؛ دا خبرتیا د نافذه قوانینو له مخې د مسؤلیت حدود بیانوي.</p>
+  <p class="disclaimer-language" lang="fa">این وب‌سایت به‌منظور خدمت و منفعت عامه ایجاد شده است. هرگونه اقدام کاربر در زمینهٔ وظیفه، ثبت‌نام، درخواست، اسناد، تماس یا سایر خدمات، با تصمیم و مسئولیت شخصی خود کاربر انجام می‌شود. زیان‌های مالی، تعهدات، تصمیم‌ها یا مشکلات حقوقی ناشی از اشخاص ثالث، نهادها یا وب‌سایت‌های بیرونی، بر عهدهٔ اشخاص و نهادهای مربوطه است. سازندهٔ وب‌سایت، فعالیت‌ها، اطلاعات یا معاملات دیگران را تضمین نمی‌کند؛ این اطلاعیه حدود مسئولیت را مطابق قوانین نافذه بیان می‌کند.</p>
+  <p class="disclaimer-language" lang="en">This website is created for public service and general benefit. Any action taken by a user regarding jobs, registration, applications, documents, contacts, or other services is made voluntarily and at the user's own responsibility. Financial losses, commitments, decisions, or legal issues arising from third parties, organizations, or external websites remain the responsibility of the relevant parties. The website creator does not guarantee the actions, information, or transactions of others. This notice describes the limits of responsibility subject to applicable law.</p>
+ </div>
+</section>
+
 </main>
 
 <!-- Footer -->
