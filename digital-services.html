@@ -16,7 +16,7 @@ header h1{margin:0;color:var(--light);font-size:27px}header p{margin:7px auto 0;
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
 .card{display:block;background:#fff;border:1px solid #e4e9f0;border-radius:14px;padding:18px;text-decoration:none;color:inherit;box-shadow:0 8px 24px #071a3510;transition:.2s}
 .card:hover{transform:translateY(-3px);border-color:var(--gold)}.card h3{color:var(--navy);font-size:17px;margin:0 0 6px}.card p{font-size:13px;color:#68778b;margin:0}.tag{display:inline-block;margin-top:12px;color:#91651b;font-weight:bold;font-size:12px}
-.panel{background:#fff;border:1px solid #e4e9f0;border-radius:15px;padding:20px;margin-top:22px;box-shadow:0 8px 24px #071a3510}
+.panel{display:none;background:#fff;border:1px solid #e4e9f0;border-radius:15px;padding:20px;margin-top:22px;box-shadow:0 8px 24px #071a3510}.panel.active{display:block}.service-menu[hidden],.back-bottom[hidden]{display:none!important}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.menu-back{border:1px solid var(--gold);background:#fdf7e8;color:#071a35;border-radius:8px;padding:8px 13px;font-weight:bold;cursor:pointer;font-family:inherit}
 .panel h2{color:var(--navy);font-size:21px;margin:0 0 12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}input,textarea,select{width:100%;padding:11px;border:1px solid #d7deea;border-radius:8px;font:14px Tahoma,Arial,sans-serif;background:#fff;color:#172b46}textarea{min-height:95px;resize:vertical}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.btn{border:0;border-radius:8px;padding:11px 17px;background:var(--navy);color:var(--light);font-weight:bold;cursor:pointer;font: bold 14px Tahoma,Arial,sans-serif}.btn.secondary{background:#f4d58a;color:#071a35}
@@ -30,12 +30,12 @@ label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}input,text
 <header><h1>✨ نوي ډیجیټلي خدمات</h1><p>د زده کړې، کارموندنې، اسنادو او ټکنالوژۍ وړیا او ګټور خدمتونه</p></header>
 <main class="wrap">
 <a class="back" href="./index.html" aria-label="اصلي ویب‌سایټ ته بېرته تګ">⬅ شاته تګ — اصلي ویب‌سایټ ته</a>
-<section class="intro"><h2>خپل اړین خدمت په اسانۍ ومومئ</h2><p>دا مرکز د موجودو برخو ترڅنګ په جلا پاڼه کې جوړ شوی؛ پخوانۍ برخې مو پر خپل ځای پاتې دي.</p></section>
-<section class="grid" aria-label="ډیجیټلي خدمتونه">
+<section class="intro service-menu" id="service-menu"><h2>خپل اړین خدمت وټاکئ</h2><p>پر هرې تڼۍ کلیک وکړئ؛ یوازې ټاکل شوی خدمت به پرانیستل شي.</p></section>
+<section class="grid service-menu" id="service-grid" aria-label="ډیجیټلي خدمتونه">
 <a class="card" href="jobs.html"><h3>💼 دندې او بورسونه</h3><p>د کار فرصتونه، بورسونه، غوښتنلیکونه او د نوم‌لیکنې لارښوونې.</p><span class="tag">د فرصتونو مرکز پرانیزئ ←</span></a>
 <a class="card" href="ai.html"><h3>🤖 پښتو او دري AI مرستیال</h3><p>د لیکونو، ژباړې، زده کړې، څېړنې او ورځنیو پوښتنو لپاره AI مرکز.</p><span class="tag">AI مرکز ته لاړ شئ ←</span></a>
-<a class="card" href="#cv-tool"><h3>📄 وړیا CV جوړوونکی</h3><p>خپل معلومات ولیکئ او د چاپ یا PDF لپاره منظم CV جوړ کړئ.</p><span class="tag">CV جوړ کړئ ↓</span></a>
-<a class="card" href="#letter-tool"><h3>✍️ رسمي عریضه او لیک</h3><p>د ادارو لپاره د غوښتنلیک او رسمي لیک ساده نمونه برابره کړئ.</p><span class="tag">لیک جوړ کړئ ↓</span></a>
+<a class="card" href="#cv-tool" data-open-panel="cv-tool"><h3>📄 وړیا CV جوړوونکی</h3><p>خپل معلومات ولیکئ او د چاپ یا PDF لپاره منظم CV جوړ کړئ.</p><span class="tag">CV جوړ کړئ ↓</span></a>
+<a class="card" href="#letter-tool" data-open-panel="letter-tool"><h3>✍️ رسمي عریضه او لیک</h3><p>د ادارو لپاره د غوښتنلیک او رسمي لیک ساده نمونه برابره کړئ.</p><span class="tag">لیک جوړ کړئ ↓</span></a>
 <a class="card" href="software-books.html"><h3>📚 وړیا زده کړه او کتابونه</h3><p>کتابونه، سافټویرونه او د مهارتونو د زده کړې سرچینې.</p><span class="tag">زده کړه پیل کړئ ←</span></a>
 <a class="card" href="diagnostic.html"><h3>🛠️ تخنیکي مرسته</h3><p>د کمپیوټر، Windows، موبایل او نورو تخنیکي ستونزو لارښوونې.</p><span class="tag">مرستې مرکز ته لاړ شئ ←</span></a>
 <a class="card" href="links.html"><h3>🌐 مهمې انلاین سرچینې</h3><p>ګټور ویب‌سایټونه او د زده کړې، کار او معلوماتو لینکونه.</p><span class="tag">لینکونه وګورئ ←</span></a>
@@ -44,8 +44,7 @@ label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}input,text
 <a class="card" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer"><h3>🌍 ژباړه</h3><p>د پښتو، دري، انګلیسي او نورو ژبو ترمنځ د متن ژباړې وسیله.</p><span class="tag">ژباړه پیل کړئ ↗</span></a>
 </section>
 
-<section class="panel" id="cv-tool">
-<h2>📄 وړیا CV جوړوونکی</h2>
+<section class="panel" id="cv-tool" tabindex="-1"><div class="panel-head"><h2>📄 وړیا CV جوړوونکی</h2><button class="menu-back" type="button" onclick="showServiceMenu()">⬅ د خدماتو مېنو</button></div>
 <div class="fields">
 <div><label for="cv-name">بشپړ نوم</label><input id="cv-name" placeholder="ستاسو نوم"></div>
 <div><label for="cv-contact">اړیکه / ایمیل</label><input id="cv-contact" placeholder="د اړیکې شمېره یا ایمیل"></div>
@@ -60,8 +59,7 @@ label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}input,text
 <p class="note">لارښوونه: لومړی CV جوړ کړئ، بیا د چاپ په کړکۍ کې «Save as PDF» انتخاب کړئ. معلومات یوازې په همدې براوزر پاڼه کې جوړېږي؛ سرور ته نه لېږل کېږي.</p>
 </section>
 
-<section class="panel" id="letter-tool">
-<h2>✍️ د رسمي غوښتنلیک / لیک جوړوونکی</h2>
+<section class="panel" id="letter-tool" tabindex="-1"><div class="panel-head"><h2>✍️ د رسمي غوښتنلیک / لیک جوړوونکی</h2><button class="menu-back" type="button" onclick="showServiceMenu()">⬅ د خدماتو مېنو</button></div>
 <div class="fields">
 <div><label for="letter-to">مخاطب اداره یا شخص</label><input id="letter-to" placeholder="د ادارې محترم مقام ته"></div>
 <div><label for="letter-subject">د لیک موضوع</label><input id="letter-subject" placeholder="د غوښتنې موضوع"></div>
@@ -77,6 +75,20 @@ label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}input,text
 </main>
 <footer>© سیدولي خان کوهستاني — نوي ډیجیټلي خدمات</footer>
 <script>
+function showPanel(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.service-menu').forEach(el=>el.hidden=true);
+ document.querySelector('.back-bottom').hidden=true;
+ const panel=document.getElementById(id);
+ if(panel){panel.classList.add('active');panel.focus();panel.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+function showServiceMenu(){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.service-menu').forEach(el=>el.hidden=false);
+ document.querySelector('.back-bottom').hidden=false;
+ document.getElementById('service-menu').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('[data-open-panel]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();showPanel(link.dataset.openPanel)}));
 function val(id){return document.getElementById(id).value.trim()}
 function makeCV(){
  const parts=[val('cv-name'),val('cv-role'),val('cv-contact'),val('cv-location'),'زده کړې:\n'+val('cv-education'),'مهارتونه:\n'+val('cv-skills'),'کاري تجربه:\n'+val('cv-experience')].filter(Boolean);
