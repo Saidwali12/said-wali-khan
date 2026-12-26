@@ -42,6 +42,9 @@ label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}input,text
 <a class="card" href="https://www.ilovepdf.com/" target="_blank" rel="noopener noreferrer"><h3>📑 PDF اسناد</h3><p>د PDF یوځای کول، وېشل، بدلول او کم‌حجم کول؛ د خدمت وړیا محدودیتونه د سایټ له مخې دي.</p><span class="tag">iLovePDF پرانیزئ ↗</span></a>
 <a class="card" href="https://tools.pdf24.org/" target="_blank" rel="noopener noreferrer"><h3>🧰 وړیا PDF وسایل</h3><p>د PDF ګڼ وسایل؛ د شخصي اسنادو د پورته کولو مخکې د محرمیت اصول ولولئ.</p><span class="tag">PDF24 پرانیزئ ↗</span></a>
 <a class="card" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer"><h3>🌍 ژباړه</h3><p>د پښتو، دري، انګلیسي او نورو ژبو ترمنځ د متن ژباړې وسیله.</p><span class="tag">ژباړه پیل کړئ ↗</span></a>
+<a class="card" href="#business-tool" data-open-panel="business-tool"><h3>📊 د کاروباري پلان جوړوونکی</h3><p>د کوچني کاروبار موخه، لګښتونه، عاید او د بازارموندنې لنډ پلان ولیکئ او چاپ یې کړئ.</p><span class="tag">پلان جوړ کړئ ↓</span></a>
+<a class="card" href="#safety-guide" data-open-panel="safety-guide"><h3>🔐 د انلاین خوندیتوب لارښود</h3><p>د حسابونو، پاسورډونو، جعلي لینکونو او انلاین درغلیو په اړه ساده لارښوونې.</p><span class="tag">لارښود وګورئ ↓</span></a>
+<a class="card" href="https://afg.gov.af/explore/services" target="_blank" rel="noopener noreferrer"><h3>🏛️ رسمي دولتي خدمات</h3><p>د تذکرې، پاسپورټ، کاروبار، زده‌کړې او نورو عامه خدمتونو د معلوماتو رسمي پورټل.</p><span class="tag">رسمي پورټل پرانیزئ ↗</span></a>
 </section>
 
 <section class="panel" id="cv-tool" tabindex="-1"><div class="panel-head"><h2>📄 وړیا CV جوړوونکی</h2><button class="menu-back" type="button" onclick="showServiceMenu()">⬅ د خدماتو مېنو</button></div>
@@ -71,6 +74,40 @@ label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}input,text
 <div class="output" id="letter-output" aria-live="polite">ستاسو لیک به دلته ښکاره شي.</div>
 <p class="note">دا عمومي نمونه ده؛ د لېږلو مخکې نومونه، نېټه او د ادارې ځانګړي شرایط پخپله تایید کړئ.</p>
 </section>
+<section class="panel" id="business-tool" tabindex="-1">
+ <div class="panel-head"><h2>📊 د کوچني کاروبار پلان جوړوونکی</h2><button class="menu-back" type="button" onclick="showServiceMenu()">⬅ د خدماتو مېنو</button></div>
+ <p>دا ساده فورمه د خپل نظر د منظمولو لپاره ده. معلومات یوازې په همدې براوزر کې جوړېږي او سرور ته نه لېږل کېږي.</p>
+ <div class="fields">
+  <div><label for="biz-name">د کاروبار نوم</label><input id="biz-name" placeholder="لکه د جامو پلورنځی"></div>
+  <div><label for="biz-type">د کاروبار ډول</label><input id="biz-type" placeholder="سوداګري، کرنه، خدمات..."></div>
+  <div><label for="biz-customer">هدفمن پېرودونکي</label><textarea id="biz-customer" placeholder="ستاسو خدمت څوک اخلي؟"></textarea></div>
+  <div><label for="biz-product">محصول یا خدمت</label><textarea id="biz-product" placeholder="څه شی وړاندې کوئ؟"></textarea></div>
+  <div><label for="biz-cost">اټکلي لومړني لګښتونه</label><textarea id="biz-cost" placeholder="کرایه، وسایل، مواد او نور لګښتونه"></textarea></div>
+  <div><label for="biz-income">د عاید اټکل</label><textarea id="biz-income" placeholder="د میاشتني عاید اټکل او د محاسبې طریقه"></textarea></div>
+  <div style="grid-column:1/-1"><label for="biz-marketing">بازارموندنه او د مشتریانو موندل</label><textarea id="biz-marketing" placeholder="څنګه به خلک له خپل کاروباره خبروئ؟"></textarea></div>
+  <div style="grid-column:1/-1"><label for="biz-goal">موخه او راتلونکی ګام</label><textarea id="biz-goal" placeholder="په راتلونکو ۳ تر ۶ میاشتو کې څه ترلاسه کول غواړئ؟"></textarea></div>
+ </div>
+ <div class="actions"><button class="btn" type="button" onclick="makeBusinessPlan()">پلان جوړ کړئ</button><button class="btn secondary" type="button" onclick="window.print()">چاپ / PDF</button><button class="btn secondary" type="button" onclick="copyOutput('business-output')">متن کاپي کړئ</button></div>
+ <div class="output" id="business-output" aria-live="polite">ستاسو کاروباري پلان به دلته ښکاره شي.</div>
+ <p class="note">یادونه: دا د پلان د جوړولو عمومي وسیله ده، د بازار څېړنه او مالي مشوره نه ده. د پانګونې پرېکړې مخکې لګښتونه او قوانین پخپله تایید کړئ.</p>
+</section>
+
+<section class="panel" id="safety-guide" tabindex="-1">
+ <div class="panel-head"><h2>🔐 د انلاین خوندیتوب لارښود</h2><button class="menu-back" type="button" onclick="showServiceMenu()">⬅ د خدماتو مېنو</button></div>
+ <h3>د حسابونو ساتنه</h3>
+ <ul>
+  <li>د هر حساب لپاره جلا او اوږد پاسورډ وکاروئ؛ پاسورډ له بل چا سره مه شریکوئ.</li>
+  <li>که شونې وي، دوه پړاوه تایید (2-Step Verification) فعال کړئ.</li>
+  <li>د بانک، ایمیل یا ټولنیزو شبکو د تایید کوډ هېڅ چاته مه ورکوئ.</li>
+ </ul>
+ <h3>د جعلي لینکونو او درغلیو پېژندنه</h3>
+ <ul>
+  <li>د لینک د خلاصولو مخکې د وېب‌سایټ پته په دقت وګورئ؛ د انعام، دندې یا مرستې په نوم نامعلومو کسانو ته پیسې مه لېږئ.</li>
+  <li>نامعلوم فایلونه او ضمیمې مه پرانیزئ؛ د بیړني ګواښ او ژر پیسو غوښتنې په وړاندې احتیاط وکړئ.</li>
+  <li>د عامه کمپیوټر له کارولو وروسته له خپل حسابه ووځئ او پاسورډ مه خوندي کوئ.</li>
+ </ul>
+ <p class="note">دا عمومي تعلیمي لارښود دی. هېڅکله خپل پاسورډ، د تایید کوډ، بانکي معلومات یا د تذکرې انځور نامعلومو کسانو او وېب‌پاڼو ته مه سپارئ.</p>
+</section>
 <div class="back-bottom"><a href="./index.html">⬅ بېرته خپلې اصلي صفحې ته لاړ شئ</a></div>
 </main>
 <footer>© سیدولي خان کوهستاني — نوي ډیجیټلي خدمات</footer>
@@ -91,7 +128,7 @@ function showServiceMenu(){
 document.querySelectorAll('[data-open-panel]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();showPanel(link.dataset.openPanel)}));
 function openPanelFromHash(){
  const id=location.hash.slice(1);
- if(id==='cv-tool'||id==='letter-tool') showPanel(id);
+ if(['cv-tool','letter-tool','business-tool','safety-guide'].includes(id)) showPanel(id);
 }
 window.addEventListener('hashchange',openPanelFromHash);
 openPanelFromHash();
@@ -104,6 +141,17 @@ function makeLetter(){
  const date=val('letter-date');
  const parts=['بسم الله الرحمن الرحیم','',val('letter-to')||'د اړوندې ادارې محترم مقام ته','موضوع: '+(val('letter-subject')||'غوښتنلیک'),'','په ډېر درنښت!',''+(val('letter-body')||'دلته خپله غوښتنه ولیکئ.'),'','په درنښت،',val('letter-name'),date?'نېټه: '+date:''].filter(Boolean);
  document.getElementById('letter-output').textContent=parts.join('\n');
+}
+function makeBusinessPlan(){
+ const fields=[
+  ['د کاروبار نوم',val('biz-name')],['د کاروبار ډول',val('biz-type')],
+  ['هدفمن پېرودونکي',val('biz-customer')],['محصول یا خدمت',val('biz-product')],
+  ['اټکلي لومړني لګښتونه',val('biz-cost')],['د عاید اټکل',val('biz-income')],
+  ['بازارموندنه',val('biz-marketing')],['موخه او راتلونکی ګام',val('biz-goal')]
+ ];
+ const lines=['د کوچني کاروبار لنډ پلان','نېټه: '+new Date().toLocaleDateString()];
+ fields.forEach(([label,value])=>{if(value) lines.push('',label+':',value);});
+ document.getElementById('business-output').textContent=lines.length>2?lines.join('\n'):'مهرباني وکړئ لږ تر لږه د کاروبار نوم یا موخه ولیکئ.';
 }
 async function copyOutput(id){
  const text=document.getElementById(id).textContent;
