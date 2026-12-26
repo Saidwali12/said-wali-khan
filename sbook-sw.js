@@ -1,16 +1,28 @@
 /* S-BOOK service worker — serve cached pages immediately, refresh in background. */
-const CACHE_NAME = "sbook-pwa-v10";
+const CACHE_NAME = "sbook-pwa-v11";
 const APP_FILES = [
+  "./social.html",
   "./sbook-manifest.webmanifest",
   "./app-icon.svg"
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_FILES))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Cache the main S-BOOK page during installation so the next visit
+    // can open immediately, even on a slow connection.
+    await Promise.all(APP_FILES.map(async (file) => {
+      try {
+        const response = await fetch(file, { cache: "reload" });
+        if (response && response.ok && response.status === 200) {
+          await cache.put(file, response);
+        }
+      } catch (error) {
+        console.warn("S-BOOK precache skipped:", file, error);
+      }
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
