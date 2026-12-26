@@ -52113,3 +52113,97 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   window.setTimeout(recoverSBookStartup, 22000);
 })();
 </script>
+
+
+
+<style id="sbook-professional-navigation-style">
+/* S-BOOK PROFESSIONAL NAVIGATION + IN-APP BACK v1 */
+#app .ebook-nav-btn[aria-current="page"],
+#app .ebook-mobile-nav button[aria-current="page"]{
+  color:#1877f2!important;background:#e7f3ff!important;
+}
+#app .ebook-mobile-nav button[aria-current="page"]{font-weight:800!important}
+#app .messages-layout{grid-template-columns:minmax(230px,320px) minmax(0,1fr)!important}
+#app .messages-layout>.card{min-width:0!important}
+#app #messagesContainer{overflow-wrap:anywhere!important}
+#sw-global-back{letter-spacing:0!important}
+@media(max-width:720px){
+  #app .messages-layout{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}
+  #app .messages-layout>.card{min-height:0!important}
+  #app .messages-layout #messagesContainer{max-height:48vh!important}
+  #app .messages-layout #messageComposer>div{flex-wrap:wrap!important}
+  #app .messages-layout #messageInput{min-width:0!important;flex:1 1 180px!important}
+  #sw-global-back{width:auto!important;min-width:105px!important;align-self:flex-start!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  #app .card{transition:box-shadow .16s ease,transform .16s ease}
+  #app .card:hover{box-shadow:0 3px 12px rgba(0,0,0,.07)}
+}
+</style>
+<script id="sbook-professional-navigation-script">
+(function(){
+ "use strict";
+ /* Central navigation wrapper: existing page loaders and API logic stay intact. */
+ var routeStack=[];
+ var currentRoute="home";
+ var routeMap={
+  home:function(){if(typeof showFeedPage==="function")showFeedPage();},
+  friends:function(){if(typeof loadFriendsPage==="function")loadFriendsPage();},
+  messages:function(){if(typeof loadMessagesPage==="function")loadMessagesPage();},
+  notifications:function(){if(typeof loadNotificationsPage==="function")loadNotificationsPage();},
+  profile:function(){if(typeof loadProfile==="function")loadProfile();}
+ };
+ function markActive(page){
+  currentRoute=page;
+  document.body.dataset.page=page;
+  var selectors=[".ebook-nav-btn",".ebook-mobile-nav button"];
+  selectors.forEach(function(selector){
+   document.querySelectorAll(selector).forEach(function(button){
+    var code=button.getAttribute("onclick")||"";
+    var target="";
+    if(/showFeedPage/.test(code))target="home";
+    else if(/loadFriendsPage|loadFriends\(/.test(code))target="friends";
+    else if(/loadMessagesPage/.test(code))target="messages";
+    else if(/loadNotificationsPage|loadNotifications\(/.test(code))target="notifications";
+    else if(/loadProfile/.test(code))target="profile";
+    if(target===page){button.setAttribute("aria-current","page");button.classList.add("active");}
+    else{button.removeAttribute("aria-current");button.classList.remove("active");}
+   });
+  });
+ }
+ function go(page,remember){
+  if(!routeMap[page])return;
+  if(remember&&page!==currentRoute)routeStack.push(currentRoute);
+  markActive(page);
+  routeMap[page]();
+ }
+ document.addEventListener("click",function(event){
+  var button=event.target.closest(".ebook-nav-btn,.ebook-mobile-nav button,.sidebar-item,.header-actions .header-button");
+  if(!button)return;
+  var code=button.getAttribute("onclick")||"";
+  var page="";
+  if(/showFeedPage/.test(code))page="home";
+  else if(/loadFriendsPage|loadFriends\(/.test(code))page="friends";
+  else if(/loadMessagesPage/.test(code))page="messages";
+  else if(/loadNotificationsPage|loadNotifications\(/.test(code))page="notifications";
+  else if(/loadProfile/.test(code))page="profile";
+  if(!page)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  go(page,true);
+ },true);
+ window.goBackToMainSite=function(){
+  if(routeStack.length){
+   var previous=routeStack.pop();
+   go(previous,false);
+   return;
+  }
+  if(window.history.length>1)window.history.back();
+  else window.location.href="./index.html";
+ };
+ function init(){markActive("home");}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
