@@ -52201,9 +52201,26 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   if(window.history.length>1)window.history.back();
   else window.location.href="./index.html";
  };
- function init(){markActive("home");}
+ function installBackButton(){
+  var header=document.querySelector("#app .top-header");
+  if(!header||document.getElementById("sw-global-back"))return;
+  var back=document.createElement("button");
+  back.type="button";
+  back.id="sw-global-back";
+  back.className="header-button";
+  back.setAttribute("aria-label","شاتګ");
+  back.title="شاتګ";
+  back.textContent="← شاتګ";
+  back.style.cssText="min-height:40px;padding:8px 12px;border:1px solid #d8dadf;border-radius:10px;background:#f0f2f5;color:#1c1e21;font-weight:700;cursor:pointer;white-space:nowrap";
+  back.addEventListener("click",function(){window.goBackToMainSite();});
+  header.insertBefore(back,header.firstChild);
+ }
+ function init(){installBackButton();markActive("home");}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
  else init();
+ var observer=new MutationObserver(function(){installBackButton();});
+ if(document.documentElement)observer.observe(document.documentElement,{childList:true,subtree:true});
+
 })();
 </script>
 
