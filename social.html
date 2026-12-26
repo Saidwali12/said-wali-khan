@@ -51678,7 +51678,7 @@ console.log("S-Book Messenger contacts/files v2 loaded");
 /* Register a dedicated service worker for S-BOOK without changing the main site cache. */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("./sbook-sw.js", {scope: "./"}).catch(function(error){
+    navigator.serviceWorker.register("./sbook-sw.js", {scope: "./", updateViaCache: "none"}).catch(function(error){
       console.error("S-BOOK share target service worker:", error);
     });
   });
