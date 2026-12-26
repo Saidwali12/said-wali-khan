@@ -89,6 +89,12 @@ function showServiceMenu(){
  document.getElementById('service-menu').scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.querySelectorAll('[data-open-panel]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();showPanel(link.dataset.openPanel)}));
+function openPanelFromHash(){
+ const id=location.hash.slice(1);
+ if(id==='cv-tool'||id==='letter-tool') showPanel(id);
+}
+window.addEventListener('hashchange',openPanelFromHash);
+openPanelFromHash();
 function val(id){return document.getElementById(id).value.trim()}
 function makeCV(){
  const parts=[val('cv-name'),val('cv-role'),val('cv-contact'),val('cv-location'),'زده کړې:\n'+val('cv-education'),'مهارتونه:\n'+val('cv-skills'),'کاري تجربه:\n'+val('cv-experience')].filter(Boolean);
