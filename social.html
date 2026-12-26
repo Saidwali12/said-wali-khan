@@ -24348,6 +24348,7 @@ function renderPostCard(
 
 
   const authorName =
+    post.full_name ||
     post.author_name ||
     post.user_name ||
     post.name ||
@@ -24361,6 +24362,8 @@ function renderPostCard(
 
 
   const avatar =
+    post.profile_photo ||
+    post.profile_photo_url ||
     post.avatar_url ||
     post.author_avatar ||
     post.user_avatar ||
@@ -24441,6 +24444,7 @@ function renderPostCard(
 
 
   const isLiked =
+    !!post.my_reaction ||
     Number(
       post.is_liked ||
       post.user_liked ||
@@ -50087,8 +50091,9 @@ function renderCreatePostBox() {
   if (!container) return;
 
   const user = (typeof currentUser !== "undefined" && currentUser) ? currentUser : {};
-  const avatar = user.profile_photo || user.profile_photo_url || user.avatar_url || user.avatar || "";
-  const name = user.full_name || user.name || user.username || "تاسو";
+  const profile = user.profile && typeof user.profile === "object" ? user.profile : {};
+  const avatar = user.profile_photo || user.profile_photo_url || user.avatar_url || user.avatar || profile.profile_photo || profile.avatar_url || "";
+  const name = user.full_name || user.name || profile.full_name || user.username || "تاسو";
 
   container.innerHTML = `
     <div class="card" style="padding:15px;margin-bottom:15px;background:#fff;border:1px solid #e4e6eb;border-radius:12px">
@@ -51781,8 +51786,14 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 
   function showMain(user) {
     if (user) {
-      currentUser = user;
-      window.currentUser = user;
+      var profile = user.profile && typeof user.profile === "object" ? user.profile : {};
+      var normalizedUser = Object.assign({}, profile, user);
+      normalizedUser.full_name = user.full_name || profile.full_name || user.username || "";
+      normalizedUser.profile_photo = user.profile_photo || profile.profile_photo || user.avatar_url || "";
+      normalizedUser.avatar_url = user.avatar_url || profile.profile_photo || profile.avatar_url || "";
+      normalizedUser.cover_photo = user.cover_photo || profile.cover_photo || user.cover_url || "";
+      currentUser = normalizedUser;
+      window.currentUser = normalizedUser;
     }
     var auth = document.getElementById("authPage");
     var app = document.getElementById("app");
@@ -51793,9 +51804,16 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 
   async function openFeed() {
     try {
-      if (typeof showFeedPage === "function") showFeedPage();
-      if (typeof loadFeed === "function") await loadFeed(true);
-      else if (typeof loadHomeFeedWithComposer === "function") await loadHomeFeedWithComposer();
+      // Load the composer and feed exactly once. showFeedPage() already starts
+      // its own asynchronous feed request, so calling both caused a race.
+      if (typeof loadHomeFeedWithComposer === "function") {
+        await loadHomeFeedWithComposer();
+        if (typeof updateUserUI === "function") updateUserUI();
+      } else if (typeof showFeedPage === "function") {
+        showFeedPage();
+      } else if (typeof loadFeed === "function") {
+        await loadFeed(true);
+      }
     } catch (error) {
       console.error("S-Book feed startup:", error);
       var main = document.getElementById("mainContent");
