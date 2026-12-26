@@ -2671,6 +2671,9 @@ console.log("FEED RESPONSE:", result);
 
           <img
             src="${safeURL(mediaURL)}"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
             alt="post media"
             style="
               width:100%;
@@ -2709,6 +2712,8 @@ console.log("FEED RESPONSE:", result);
             <img
               class="avatar"
               src="${safeURL(avatar)}"
+              loading="lazy"
+              decoding="async"
               alt="profile"
               onerror="
                 this.style.visibility='hidden';
@@ -52043,7 +52048,8 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   function init() {
     statusBox();
     checkWorker();
-    window.setInterval(checkWorker, 45000);
+    // Do not keep polling the Worker frequently on slow connections.
+    window.setInterval(function(){ if (navigator.onLine) checkWorker(); }, 180000);
     window.addEventListener("online", checkWorker);
     window.addEventListener("offline", function () {
       var box = statusBox();
@@ -52237,3 +52243,116 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 })();
 </script>
 
+
+
+<!-- S-BOOK LIGHTWEIGHT + PRIVATE OFFLINE FEED CACHE v1 -->
+<style id="sbook-lightweight-v1">
+  html { scroll-behavior:auto; }
+  img { content-visibility:auto; }
+  @media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+  }
+</style>
+<script id="sbook-offline-feed-cache-v1">
+(function(){
+  "use strict";
+  var API_ORIGIN="https://saidwali-social-api.walizaad2.workers.dev";
+  var DB_NAME="sbook-offline-data-v1";
+  var STORE="feeds";
+  var nativeFetch=window.fetch.bind(window);
+  var dbPromise=null;
+
+  function openDB(){
+    if(dbPromise)return dbPromise;
+    dbPromise=new Promise(function(resolve,reject){
+      if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return;}
+      var req=indexedDB.open(DB_NAME,1);
+      req.onupgradeneeded=function(){
+        var db=req.result;
+        if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:"key"});
+      };
+      req.onsuccess=function(){resolve(req.result);};
+      req.onerror=function(){reject(req.error||new Error("DB open failed"));};
+    });
+    return dbPromise;
+  }
+  async function tokenKey(headers){
+    var token="";
+    try{token=headers.get("Authorization")||"";}catch(e){}
+    if(!token)return "";
+    if(window.crypto&&crypto.subtle&&window.TextEncoder){
+      var digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token));
+      return Array.from(new Uint8Array(digest)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    }
+    return "";
+  }
+  async function saveFeed(key,value){
+    try{
+      var db=await openDB();
+      await new Promise(function(resolve,reject){
+        var tx=db.transaction(STORE,"readwrite");
+        tx.objectStore(STORE).put({key:key,value:value,savedAt:Date.now()});
+        tx.oncomplete=resolve;tx.onerror=function(){reject(tx.error);};
+      });
+    }catch(e){console.warn("S-Book offline feed save skipped:",e);}
+  }
+  async function readFeed(key){
+    try{
+      var db=await openDB();
+      return await new Promise(function(resolve,reject){
+        var tx=db.transaction(STORE,"readonly");
+        var req=tx.objectStore(STORE).get(key);
+        req.onsuccess=function(){resolve(req.result||null);};
+        req.onerror=function(){reject(req.error);};
+      });
+    }catch(e){return null;}
+  }
+
+  window.fetch=async function(input,init){
+    var request;
+    try{request=input instanceof Request?new Request(input,init):new Request(input,init);}
+    catch(e){return nativeFetch(input,init);}
+    var url;
+    try{url=new URL(request.url);}catch(e){return nativeFetch(request);}
+    var isFeed=url.origin===API_ORIGIN && /\/feed\/?$/.test(url.pathname) && request.method==="GET";
+    if(!isFeed)return nativeFetch(request);
+
+    var identity=await tokenKey(request.headers);
+    var cacheKey=identity ? identity+"|"+url.pathname+url.search : "";
+    try{
+      var response=await nativeFetch(request);
+      if(response&&response.ok&&cacheKey){
+        try{
+          var body=await response.clone().json();
+          var posts=body&&(Array.isArray(body.posts)||Array.isArray(body.results)||
+            Array.isArray(body.data)||Array.isArray(body.data&&body.data.posts));
+          if(body&&body.success===true&&posts)await saveFeed(cacheKey,body);
+        }catch(e){}
+      }
+      return response;
+    }catch(networkError){
+      if(cacheKey){
+        var cached=await readFeed(cacheKey);
+        if(cached&&cached.value){
+          var offlineBody=Object.assign({},cached.value,{_sbook_offline_cache:true});
+          return new Response(JSON.stringify(offlineBody),{
+            status:200,
+            headers:{"Content-Type":"application/json; charset=utf-8","X-SBook-Offline-Cache":"1"}
+          });
+        }
+      }
+      throw networkError;
+    }
+  };
+
+  window.addEventListener("offline",function(){
+    document.documentElement.setAttribute("data-sbook-offline","true");
+  });
+  window.addEventListener("online",function(){
+    document.documentElement.removeAttribute("data-sbook-offline");
+  });
+  if(!navigator.onLine)document.documentElement.setAttribute("data-sbook-offline","true");
+  console.info("S-Book lightweight/offline feed cache ready.");
+})();
+</script>
+<!-- END S-BOOK LIGHTWEIGHT + PRIVATE OFFLINE FEED CACHE v1 -->
