@@ -1570,11 +1570,24 @@ function escapeHTML(value) {
   ) {
 
     const headers = {
-      "Content-Type":
-        "application/json",
-
+      "Accept": "application/json",
       ...(options.headers || {})
     };
+
+    // FormData باید خپل multipart boundary ولري؛ Content-Type په لاس مه ټاکئ.
+    const isFormData =
+      typeof FormData !== "undefined" &&
+      options.body instanceof FormData;
+
+    if (
+      options.body !== undefined &&
+      options.body !== null &&
+      !isFormData &&
+      !headers["Content-Type"] &&
+      !headers["content-type"]
+    ) {
+      headers["Content-Type"] = "application/json";
+    }
 
 
     /*
@@ -1590,9 +1603,12 @@ function escapeHTML(value) {
 
     let response;
     const requestController = new AbortController();
+    const timeoutMs =
+      endpoint === "/media/upload" ? 120000 :
+      (/^\/posts(?:\/|$)/.test(endpoint) ? 45000 : 20000);
     const requestTimeout = window.setTimeout(
       () => requestController.abort(),
-      15000
+      timeoutMs
     );
 
     try {
