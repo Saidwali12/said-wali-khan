@@ -1,5 +1,5 @@
 /* S-BOOK service worker — serve cached pages immediately, refresh in background. */
-const CACHE_NAME = "sbook-pwa-v11";
+const CACHE_NAME = "sbook-pwa-v12";
 const APP_FILES = [
   "./social.html",
   "./sbook-manifest.webmanifest",
