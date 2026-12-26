@@ -52192,15 +52192,28 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   event.stopImmediatePropagation();
   go(page,true);
  },true);
+ /* Inner S-BOOK back: navigate between S-BOOK sections only; never log out. */
  window.goBackToMainSite=function(){
   if(routeStack.length){
    var previous=routeStack.pop();
    go(previous,false);
-   return;
+  }else{
+   go("home",false);
   }
-  if(window.history.length>1)window.history.back();
-  else window.location.href="./index.html";
  };
+ /* Outer green button always returns to the user's main website. */
+ function installSiteButton(){
+  if(document.getElementById("sw-site-home-back"))return;
+  var button=document.createElement("button");
+  button.type="button";
+  button.id="sw-site-home-back";
+  button.textContent="↩ اصلي سایټ ته ستنېدل";
+  button.setAttribute("aria-label","اصلي سایټ ته ستنېدل");
+  button.title="د سیدولي خان اصلي ویب‌پاڼې ته بېرته تلل";
+  button.style.cssText="position:fixed;top:10px;left:10px;z-index:2147483647;min-height:40px;padding:9px 14px;border:1px solid #15803d;border-radius:10px;background:#16a34a;color:#fff;font:700 13px Tahoma,Arial,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.2);cursor:pointer";
+  button.addEventListener("click",function(){window.location.href="./index.html";});
+  document.body.appendChild(button);
+ }
  function installBackButton(){
   var header=document.querySelector("#app .top-header");
   if(!header||document.getElementById("sw-global-back"))return;
@@ -52208,17 +52221,17 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   back.type="button";
   back.id="sw-global-back";
   back.className="header-button";
-  back.setAttribute("aria-label","شاتګ");
-  back.title="شاتګ";
+  back.setAttribute("aria-label","د S-BOOK مخکینۍ برخې ته شاتګ");
+  back.title="د S-BOOK مخکینۍ برخې ته شاتګ؛ له حسابه نه وځي";
   back.textContent="← شاتګ";
-  back.style.cssText="min-height:40px;padding:8px 12px;border:1px solid #d8dadf;border-radius:10px;background:#f0f2f5;color:#1c1e21;font-weight:700;cursor:pointer;white-space:nowrap";
+  back.style.cssText="min-height:40px;padding:8px 12px;border:1px solid #bfdbfe;border-radius:10px;background:#dbeafe;color:#1e40af;font-weight:700;cursor:pointer;white-space:nowrap";
   back.addEventListener("click",function(){window.goBackToMainSite();});
   header.insertBefore(back,header.firstChild);
  }
- function init(){installBackButton();markActive("home");}
+ function init(){installBackButton();installSiteButton();markActive("home");}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
  else init();
- var observer=new MutationObserver(function(){installBackButton();});
+ var observer=new MutationObserver(function(){installBackButton();installSiteButton();});
  if(document.documentElement)observer.observe(document.documentElement,{childList:true,subtree:true});
 
 })();
