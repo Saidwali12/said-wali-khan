@@ -1,7 +1,6 @@
-/* S-BOOK service worker — network-first to prevent stale social page assets. */
-const CACHE_NAME = "sbook-pwa-v9";
+/* S-BOOK service worker — serve cached pages immediately, refresh in background. */
+const CACHE_NAME = "sbook-pwa-v10";
 const APP_FILES = [
-  "./social.html",
   "./sbook-manifest.webmanifest",
   "./app-icon.svg"
 ];
@@ -34,22 +33,38 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    try {
-      // Always try the latest GitHub Pages copy first; do not reuse the browser HTTP cache.
-      const freshRequest = new Request(request, { cache: "no-store" });
-      const response = await fetch(freshRequest);
-      if (response && response.ok && response.status === 200) {
-        try { await cache.put(request, response.clone()); }
-        catch (cacheError) { console.warn("S-BOOK cache update skipped:", cacheError); }
-      }
-      return response;
-    } catch (networkError) {
-      const cached = await cache.match(request) || await caches.match(request);
-      if (cached) return cached;
-      if (request.mode === "navigate") {
-        return (await cache.match("./social.html")) || Response.error();
-      }
-      return Response.error();
+    // Ignore version query strings so the same page can be served from cache.
+    const cached = await cache.match(request, { ignoreSearch: true });
+
+    const refresh = fetch(new Request(request, { cache: "no-store" }))
+      .then(async (response) => {
+        if (response && response.ok && response.status === 200) {
+          try {
+            await cache.put(request, response.clone());
+          } catch (cacheError) {
+            console.warn("S-BOOK background cache update skipped:", cacheError);
+          }
+        }
+        return response;
+      })
+      .catch((networkError) => {
+        console.warn("S-BOOK background refresh unavailable:", networkError);
+        return null;
+      });
+
+    // Repeat visits render the saved page immediately; the newest copy is
+    // downloaded quietly for the next visit. First visits use the network.
+    if (cached) {
+      event.waitUntil(refresh.then(() => undefined));
+      return cached;
     }
+
+    const response = await refresh;
+    if (response) return response;
+
+    if (request.mode === "navigate") {
+      return (await cache.match("./social.html", { ignoreSearch: true })) || Response.error();
+    }
+    return Response.error();
   })());
 });
