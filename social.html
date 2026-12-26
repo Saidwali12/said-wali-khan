@@ -51729,7 +51729,10 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
     if (token) headers.Authorization = "Bearer " + token;
 
     var controller = new AbortController();
-    var timer = window.setTimeout(function () { controller.abort(); }, 18000);
+    // Image/video uploads from slower connections need more time than normal API calls.
+    var timeoutMs = endpoint === "/media/upload" ? 120000 :
+      (/^\/posts(?:\/|$)/.test(endpoint) ? 45000 : 20000);
+    var timer = window.setTimeout(function () { controller.abort(); }, timeoutMs);
     try {
       var response = await fetch(API + endpoint, {
         method: options.method || "GET",
@@ -51756,7 +51759,9 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
         success: false,
         http_status: error && error.name === "AbortError" ? 408 : 0,
         message: error && error.name === "AbortError"
-          ? "د Worker ځواب ډېر وځنډېد؛ بیا هڅه وکړئ."
+          ? (endpoint === "/media/upload"
+              ? "د فایل پورته کول ډېر وخت ونیو. د ۲۵MB حد په پام کې ونیسئ او د چټک انټرنېټ پر مهال بیا هڅه وکړئ."
+              : "د Worker ځواب ډېر وځنډېد؛ لږ وروسته بیا هڅه وکړئ.")
           : "Worker سره اړیکه ونه شوه؛ انټرنېټ یا د سرور اړیکه وګورئ."
       };
     } finally {
