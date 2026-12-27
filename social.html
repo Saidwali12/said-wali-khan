@@ -49240,23 +49240,8 @@ async function checkExistingSession() {
 
 /* PAGE LOAD */
 
-document.addEventListener(
-  "DOMContentLoaded",
-  async function () {
-    try {
-      // د ذخیره شوي Session تایید یوازې یو ځل ترسره کېږي.
-      await checkExistingSession();
-
-      // له بریالي Login وروسته د Session او خبرتیاوو څارنه فعاله کړه.
-      if (currentUser) {
-        if (typeof startSessionCheck === "function") startSessionCheck();
-        if (typeof startNotificationRefresh === "function") startNotificationRefresh();
-      }
-    } catch (error) {
-      console.error("S-BOOK startup:", error);
-    }
-  }
-);
+// د Session بیا رغونه د فایل په پای کې د واحد Auth Controller له خوا ترسره کېږي.
+// پخوانی دوهم /me غوښتنلیک قصداً بند شو، څو دوه Auth سیستمونه یو بل سره ټکر ونه کړي.
 </script>
 
 
@@ -51925,6 +51910,13 @@ console.log("S-Book Messenger contacts/files v2 loaded");
     }
 
     checkWorker();
+    // Restore an existing session once, through this single controller only.
+    restoreSession().catch(function (error) {
+      console.error("S-Book session restore:", error);
+      var auth = document.getElementById("authPage");
+      if (auth) auth.classList.remove("hidden");
+      setAuthMessage("loginMessage", "پخوانۍ ناسته تایید نه شوه؛ مهرباني وکړئ Login وکړئ.", "error");
+    });
     // Do not keep polling the Worker frequently on slow connections.
     window.setInterval(function(){ if (navigator.onLine) checkWorker(); }, 180000);
     window.addEventListener("online", checkWorker);
