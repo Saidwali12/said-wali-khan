@@ -1077,6 +1077,9 @@
       <img class="auth-founder-photo"
         src="https://saidwali12.github.io/said-wali-khan/said.png"
         alt="Saidwali"
+        decoding="async"
+        fetchpriority="low"
+        loading="lazy"
         onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
       <div class="auth-photo-fallback" aria-hidden="true">SW</div>
       <h1 class="welcome-title" aria-label="WELCOME TO S-BOOK SAIDWALI">
@@ -51896,6 +51899,45 @@ console.log("S-Book Messenger contacts/files v2 loaded");
 </script>
 <!-- END S-BOOK AUTHENTICATION + WORKER STATUS: SINGLE FINAL CONTROLLER -->
 
+<style id="sbook-lightweight-login-v2">
+/* Keep the founder photo and welcome branding, but reduce first-screen work. */
+#authPage .auth-founder-photo,
+#authPage .auth-photo-fallback{
+  width:92px!important;
+  height:108px!important;
+  margin:0 auto 8px!important;
+  padding:2px!important;
+  border-width:2px!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.12)!important;
+}
+#authPage .auth-hero{
+  min-height:270px!important;
+  padding:14px 12px!important;
+}
+#authPage .auth-hero-kicker{margin-bottom:8px!important;font-size:10px!important}
+#authPage .welcome-title{font-size:clamp(20px,2.4vw,30px)!important;line-height:1.18!important}
+#authPage .welcome-title span{
+  animation:none!important;
+  animation-delay:0s!important;
+  opacity:1!important;
+  transform:none!important;
+}
+#authPage .auth-hero-caption{margin-top:8px!important;font-size:10px!important}
+#authPage .auth-hero-line{margin:9px auto 7px!important}
+#authPage .auth-hero-note{font-size:11px!important}
+@media(max-width:680px){
+  #authPage .auth-founder-photo,
+  #authPage .auth-photo-fallback{width:72px!important;height:84px!important}
+  #authPage .auth-hero{min-height:220px!important;padding:10px!important}
+  #authPage .auth-hero-kicker{margin-bottom:5px!important}
+  #authPage .welcome-title{font-size:22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #authPage *,#swNewsTrack{animation:none!important;transition:none!important}
+}
+</style>
+
+
 
 <!-- S-BOOK STARTUP RECOVERY: never leave the visitor on an endless loading screen. -->
 <script>
@@ -51941,7 +51983,7 @@ console.log("S-Book Messenger contacts/files v2 loaded");
   }
 
   // Give the existing API/session bootstrap time to finish before recovery.
-  window.setTimeout(recoverSBookStartup, 22000);
+  window.setTimeout(recoverSBookStartup, 9000);
 })();
 </script>
 
