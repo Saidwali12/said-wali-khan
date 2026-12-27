@@ -51833,9 +51833,12 @@ console.log("S-Book Messenger contacts/files v2 loaded");
       box.setAttribute("role", "status");
       box.setAttribute("aria-live", "polite");
       box.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;display:block;fill:none;stroke:#071a35;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span id="sw-worker-status-dot" style="position:absolute;right:1px;bottom:1px;width:11px;height:11px;border:2px solid #fff;border-radius:50%;background:#d97706"></span>';
-      document.body.appendChild(box);
+      var hero = document.querySelector("#authPage .auth-hero-content");
+      var title = hero && hero.querySelector(".welcome-title");
+      if (hero && title) hero.insertBefore(box, title);
+      else document.body.appendChild(box);
     }
-    box.style.cssText = "position:fixed!important;left:12px!important;bottom:12px!important;z-index:2147483647!important;width:38px!important;height:38px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#fff!important;border:1px solid #d9ae52!important;border-radius:50%!important;padding:0!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;pointer-events:none!important;";
+    box.style.cssText = "position:relative!important;left:auto!important;bottom:auto!important;z-index:2!important;width:30px!important;height:30px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:7px auto 9px!important;background:#fff!important;border:1px solid #d9ae52!important;border-radius:50%!important;padding:0!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;pointer-events:none!important;";
     return box;
   }
 
