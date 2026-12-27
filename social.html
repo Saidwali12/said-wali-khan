@@ -51832,15 +51832,26 @@ console.log("S-Book Messenger contacts/files v2 loaded");
       box.id = "sw-worker-status-v2";
       box.setAttribute("role", "status");
       box.setAttribute("aria-live", "polite");
+      box.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;display:block;fill:none;stroke:#071a35;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span id="sw-worker-status-dot" style="position:absolute;right:1px;bottom:1px;width:11px;height:11px;border:2px solid #fff;border-radius:50%;background:#d97706"></span>';
       document.body.appendChild(box);
     }
-    box.style.cssText = "position:fixed!important;left:10px!important;bottom:10px!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;background:#fff!important;color:#071a35!important;border:1px solid #d9ae52!important;border-radius:9px!important;padding:8px 11px!important;font:12px Tahoma,Arial,sans-serif!important;box-shadow:0 3px 14px rgba(0,0,0,.2)!important;direction:rtl!important;max-width:280px!important;pointer-events:none!important;";
+    box.style.cssText = "position:fixed!important;left:12px!important;bottom:12px!important;z-index:2147483647!important;width:38px!important;height:38px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#fff!important;border:1px solid #d9ae52!important;border-radius:50%!important;padding:0!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;pointer-events:none!important;";
     return box;
   }
 
-  async function checkWorker() {
+  function setWorkerStatus(state, description) {
     var box = statusBox();
-    box.textContent = "⏳ د S-Book Worker اړیکه ازمویل کېږي...";
+    var dot = document.getElementById("sw-worker-status-dot");
+    var colors = { online: "#16a34a", offline: "#dc2626", checking: "#d97706" };
+    var color = colors[state] || colors.offline;
+    if (dot) dot.style.background = color;
+    box.title = description;
+    box.setAttribute("aria-label", description);
+    box.dataset.state = state;
+  }
+
+  async function checkWorker() {
+    setWorkerStatus("checking", "د S-Book سرور اړیکه ازمویل کېږي");
     var controller = new AbortController();
     var timer = window.setTimeout(function () { controller.abort(); }, 10000);
     try {
@@ -51854,20 +51865,14 @@ console.log("S-Book Messenger contacts/files v2 loaded");
       var data = {};
       try { data = JSON.parse(raw); } catch (_) {}
       if (response.ok && data && data.success === true) {
-        box.textContent = "🟢 Worker فعال دی — اړیکه ټینګه ده";
-        box.style.color = "#166534";
-      } else if (response.ok) {
-        box.textContent = "🟠 Worker ځواب ورکوي، خو Health ځواب بشپړ نه دی.";
-        box.style.color = "#9a3412";
+        setWorkerStatus("online", "Worker فعال دی — اړیکه ټینګه ده");
       } else {
-        box.textContent = "🔴 Worker ستونزه لري (HTTP " + response.status + ").";
-        box.style.color = "#b91c1c";
+        setWorkerStatus("offline", "Worker ځواب سم نه دی؛ سرور ستونزه لري");
       }
     } catch (error) {
-      box.textContent = error && error.name === "AbortError"
-        ? "🔴 Worker ځواب نه راکوي؛ وخت پای ته ورسېد."
-        : "🔴 Worker سره اړیکه نشته؛ انټرنېټ یا CORS وګورئ.";
-      box.style.color = "#b91c1c";
+      setWorkerStatus("offline", error && error.name === "AbortError"
+        ? "Worker ځواب نه راکوي؛ وخت پای ته ورسېد"
+        : "Worker سره اړیکه نشته؛ انټرنېټ یا CORS وګورئ");
     } finally {
       window.clearTimeout(timer);
     }
@@ -51881,8 +51886,7 @@ console.log("S-Book Messenger contacts/files v2 loaded");
     window.addEventListener("online", checkWorker);
     window.addEventListener("offline", function () {
       var box = statusBox();
-      box.textContent = "🔴 انټرنېټ نشته؛ Worker نه شي ازمویل کېدای.";
-      box.style.color = "#b91c1c";
+      setWorkerStatus("offline", "انټرنېټ نشته؛ Worker نه شي ازمویل کېدای");
     });
     // Session restoration is handled by the original startApplication() bootstrap.
     // Avoid a second simultaneous /me request that can race with the main app startup.
