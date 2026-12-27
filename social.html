@@ -51723,9 +51723,21 @@ console.log("S-Book Messenger contacts/files v2 loaded");
         }
       }
 
+      // Login is complete once the Worker returns a valid token and user.
+      // Open the application immediately; a slow feed must never hold the login screen.
       showMain(user);
-      setAuthMessage("loginMessage", "په بریالیتوب داخل شوې.", "success");
-      await openFeed();
+      setAuthMessage("loginMessage", "په بریالیتوب داخل شوې؛ اصلي پاڼه پرانیستل کېږي.", "success");
+      window.setTimeout(function () {
+        openFeed().catch(function (feedError) {
+          console.error("S-Book feed startup:", feedError);
+          var main = document.getElementById("mainContent");
+          if (main) main.innerHTML =
+            '<div class="card" style="padding:20px;text-align:center;direction:rtl">' +
+            '<strong>حساب ته ننوتل بریالي شول، خو پوسټونه لا نه دي لوډ شوي.</strong>' +
+            '<p class="muted" style="margin:10px">حساب او معلومات مو خوندي دي؛ Feed بیا تازه کړئ.</p>' +
+            '<button class="btn" type="button" onclick="loadFeed(true)">Feed بیا لوډ کړه</button></div>';
+        });
+      }, 0);
       try {
         if (typeof startNotificationTimer === "function") startNotificationTimer();
         if (typeof startNotificationRefresh === "function") startNotificationRefresh();
@@ -51885,6 +51897,33 @@ console.log("S-Book Messenger contacts/files v2 loaded");
 
   function init() {
     statusBox();
+
+    // Bind the visible buttons directly to this final controller. This avoids
+    // older inline/global login handlers taking precedence on cached browsers.
+    var loginButton = document.getElementById("loginButton");
+    if (loginButton) {
+      loginButton.onclick = function (event) {
+        if (event) event.preventDefault();
+        window.loginUser();
+      };
+    }
+    var registerButton = document.getElementById("registerButton");
+    if (registerButton) {
+      registerButton.onclick = function (event) {
+        if (event) event.preventDefault();
+        window.registerUser();
+      };
+    }
+    var loginPassword = document.getElementById("loginPassword");
+    if (loginPassword) {
+      loginPassword.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          window.loginUser();
+        }
+      });
+    }
+
     checkWorker();
     // Do not keep polling the Worker frequently on slow connections.
     window.setInterval(function(){ if (navigator.onLine) checkWorker(); }, 180000);
