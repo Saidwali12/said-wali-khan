@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-29",
   "policy": "Only active announcements are published after checking the source detail page, the exact target province, the closing date, and the application method. Applicants should confirm final requirements on the original source.",
   "jobs": [
     {
@@ -58,6 +58,46 @@
       "applyEmail": "vacancies@uatelecom.af",
       "sourceName": "ACBAR",
       "sourceUrl": "https://acbar.org/en/jobs/details/146220/sales-officer-isp-solutions",
+      "applicationMode": "email",
+      "verified": true,
+      "verificationLevel": "detail_page_checked"
+    },
+    {
+      "id": "wazifaha-field-researcher-u3pb7",
+      "vacancyRef": null,
+      "title": "Field Researcher",
+      "organization": "ATR Consulting",
+      "location": [
+        "nuristan"
+      ],
+      "dutyStation": "Nuristan",
+      "employmentType": "Full time",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د اصلي اعلان او د کار ورکوونکي پاڼه وګورئ.",
+      "expiryDate": "2027-01-09",
+      "applyUrl": "https://atrconsultingaf.surveycto.com/collect/atr_fr_application_v1",
+      "applyEmail": "",
+      "sourceName": "Wazifaha (employer contact checked)",
+      "sourceUrl": "https://wazifaha.com/jobs/field-researcher-u3pb7",
+      "applicationMode": "online",
+      "verified": true,
+      "verificationLevel": "aggregator_detail_and_employer_contact_checked"
+    },
+    {
+      "id": "acbar-147720",
+      "vacancyRef": "OFSDA-010",
+      "title": "Salma Dozi (Traditional Embroidery) Trainer",
+      "organization": "OFSDA- Organization of future Society development for Afghanistan",
+      "location": [
+        "kunar"
+      ],
+      "dutyStation": "Kunar",
+      "employmentType": "د اصلي اعلان له مخې",
+      "requirements": "د زده‌کړو، تجربې او نورو شرایطو لپاره د ACBAR اصلي اعلان وګورئ.",
+      "expiryDate": "2027-01-12",
+      "applyUrl": "",
+      "applyEmail": "hr@ofsda.ngo",
+      "sourceName": "ACBAR",
+      "sourceUrl": "https://acbar.org/en/jobs/details/147720/salma-dozi-traditional-embroidery-trainer",
       "applicationMode": "email",
       "verified": true,
       "verificationLevel": "detail_page_checked"
@@ -168,7 +208,7 @@
     "sources": {
       "ACBAR": "active_detail_verified",
       "WazifaGroup": "discovery_only_not_yet_automated",
-      "Wazifaha": "no_matching_verified_jobs",
+      "Wazifaha": "active_employer_contact_checked",
       "Jobs.af": "discovery_only_not_yet_automated",
       "OfficialGovernment": "discovery_only_not_yet_automated",
       "UNandINGO": "discovery_only_not_yet_automated"
